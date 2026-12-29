@@ -1,0 +1,686 @@
+/* ============================================================================
+   saimahartistry — Editorial Luxury Stylesheet (Pearl Rose Ivory & Velvet Noir)
+   ============================================================================ */
+
+:root {
+  --bg-primary: #F8F2EE;
+  --bg-secondary: #EFE3DC;
+  --bg-card: #FFFDFB;
+  --bg-glass: rgba(255, 253, 251, 0.78);
+  --text-primary: #251918;
+  --text-muted: #765F5A;
+  --accent-gold: #B87965;
+  --accent-rose: #D18E86;
+  --border-soft: rgba(37, 25, 24, 0.10);
+  --glow-color: rgba(184, 121, 101, 0.34);
+  --ridge-fill: #F8F2EE;
+  --ridge-sky: #EBE0D9;
+  --deer-fill: #2E1F1D;
+  --shadow-editorial: 0 24px 60px rgba(37, 25, 24, 0.08);
+  --radius-xl: 24px;
+}
+
+[data-theme="emerald"] {
+  --bg-primary: #071412;
+  --bg-secondary: #0D201C;
+  --bg-card: #122924;
+  --bg-glass: rgba(18, 41, 36, 0.82);
+  --text-primary: #F7F1EB;
+  --text-muted: #A8BDB6;
+  --accent-gold: #E6C392;
+  --accent-rose: #E3A79C;
+  --border-soft: rgba(230, 195, 146, 0.16);
+  --glow-color: rgba(230, 195, 146, 0.32);
+  --ridge-fill: #071412;
+  --ridge-sky: #0D201C;
+  --deer-fill: #E6C392;
+  --shadow-editorial: 0 26px 64px rgba(0, 0, 0, 0.52);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Editorial Glass Header */
+.site-header {
+  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+  border-color: var(--border-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose), var(--accent-gold));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Aesthetic _sA Zoomed Logo Grid Mark */
+.logo-grid-badge {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--accent-gold);
+  background-color: var(--bg-card);
+  background-image:
+    linear-gradient(to right, rgba(184, 121, 101, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 121, 101, 0.18) 1px, transparent 1px);
+  background-size: 11px 11px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(184, 121, 101, 0.14);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s ease,
+              background-size 0.38s ease;
+}
+
+.logo-anchor:hover .logo-grid-badge {
+  transform: scale(1.13);
+  background-size: 14px 14px;
+  box-shadow: 0 12px 28px rgba(184, 121, 101, 0.30);
+}
+
+.logo-monogram {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-anchor:hover .logo-monogram {
+  transform: scale(1.1);
+}
+
+/* Wave Reveal Typography */
+.wave-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px) rotate(2.5deg);
+  animation: waveRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes waveRise {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Kinetic Editorial Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Dual Vertical Hero Photo Stream */
+.v-stream-up {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: vScrollUp 26s linear infinite;
+}
+
+.v-stream-down {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: vScrollDown 30s linear infinite;
+}
+
+.v-stream-wrap:hover .v-stream-up,
+.v-stream-wrap:hover .v-stream-down {
+  animation-play-state: paused;
+}
+
+@keyframes vScrollUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes vScrollDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+/* Magnetic & Ripple Buttons */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.btn-magnetic:hover {
+  box-shadow: 0 12px 30px rgba(37, 25, 24, 0.16);
+}
+
+.btn-ripple-circle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rippleOut 0.65s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleOut {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Animated Lookbook Filter Pill Track */
+.filter-track {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 9999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+}
+
+.filter-sliding-bg {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  height: calc(100% - 10px);
+  border-radius: 9999px;
+  background: var(--text-primary);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.look-filter-btn {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.look-filter-btn:hover { transform: translateY(-1px); }
+.look-filter-btn:active { transform: scale(0.95); }
+.look-filter-btn.is-active { color: var(--bg-primary); }
+
+/* Staggered Card Pop-In */
+@keyframes cardPopIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-animate-in {
+  animation: cardPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3D Tilt + Flip Project Cards + Spotlight Glow */
+.tilt-card-shell {
+  perspective: 1200px;
+  position: relative;
+}
+
+.tilt-card-inner {
+  position: relative;
+  width: 100%;
+  height: 495px;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 24px;
+}
+
+@media (min-width: 640px) {
+  .tilt-card-inner { height: 520px; }
+}
+
+.tilt-card-shell.is-flipped .tilt-card-inner {
+  transform: rotateY(180deg) !important;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-editorial);
+}
+
+.tilt-card-shell.is-flipped .card-face:not(.card-face-back) {
+  pointer-events: none;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.tilt-card-shell.is-flipped .card-face-back {
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glow-color), transparent 65%);
+  z-index: 3;
+}
+
+.tilt-card-shell:hover .spotlight-overlay {
+  opacity: 1;
+}
+
+/* Pinned Scroll Fan-Out Stage */
+.fan-scroll-track {
+  position: relative;
+  height: 240vh;
+}
+
+.fan-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fan-card {
+  position: absolute;
+  width: 165px;
+  height: 235px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(24, 14, 12, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .fan-card { width: 210px; height: 295px; }
+}
+
+@media (min-width: 1024px) {
+  .fan-card { width: 242px; height: 342px; }
+}
+
+/* Before / After Comparison Slider */
+.ba-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  user-select: none;
+  touch-action: none;
+  border: 1px solid var(--border-soft);
+}
+
+.ba-after-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ba-handle-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.4), #FFFFFF, rgba(255,255,255,0.4));
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ba-handle-knob {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #251918;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  cursor: ew-resize;
+  z-index: 12;
+  transition: transform 0.2s ease;
+}
+
+.ba-handle-knob:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Utility Helpers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.filter-pill-active {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* Booking Slot Cards */
+.slot-card {
+  transition: all 0.25s ease;
+}
+
+.slot-card.is-selected {
+  border-color: var(--accent-gold) !important;
+  background: color-mix(in srgb, var(--accent-gold) 14%, var(--bg-primary)) !important;
+  box-shadow: 0 0 0 1.5px var(--accent-gold);
+}
+
+.slot-card.is-booked {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+.slot-card.is-booked .slot-time {
+  text-decoration: line-through;
+}
+
+/* Replayable Preloader Curtain */
+#preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #1B1312;
+  color: #F8F2EE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+#preloader-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scroll Reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   BESPOKE _sA JEWEL CREST LOGO, SILK ORBS, SMOOTH MOTION & PLAY STUDIO
+   ============================================================================ */
+.logo-crest-badge {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-gold) 16%, var(--bg-card)), var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-gold) 20%, transparent);
+  overflow: hidden;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+}
+.logo-crest-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.logo-anchor:hover .logo-crest-badge {
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent-gold) 34%, transparent);
+}
+.logo-anchor:hover .logo-crest-badge::after {
+  transform: translateX(120%);
+}
+
+/* Ambient Floating Silk Orbs in Hero */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  opacity: 0.42;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+.hero-orb-1 {
+  width: 340px; height: 340px;
+  top: -80px; left: -60px;
+  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
+}
+.hero-orb-2 {
+  width: 300px; height: 300px;
+  bottom: -60px; right: 6%;
+  background: radial-gradient(circle, var(--accent-rose), transparent 70%);
+  animation-delay: -5s;
+}
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(26px, -22px) scale(1.12); }
+}
+
+/* Enhanced Silky Reveal Motion */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  filter: blur(3px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Play Studio Animations */
+.glam-tab-btn.is-active {
+  background: var(--accent-gold) !important;
+  color: #111010 !important;
+  border-color: var(--accent-gold) !important;
+  font-weight: 600;
+}
+.glam-option-card:active, .glam-tab-btn:active {
+  transform: scale(0.96);
+}
+.glam-eyes {
+  transform-origin: 160px 149px;
+  animation: glamBlink 5.2s infinite;
+}
+@keyframes glamBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+.glam-runway-pose {
+  animation: runwaySway 2.4s ease-in-out infinite alternate;
+}
+@keyframes runwaySway {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-6px) scale(1.02); }
+}
+.glam-float-fx {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 20;
+  animation: glamFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes glamFloatUp {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
+  25%  { opacity: 1; transform: translateY(-10px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-58px) scale(0.9); }
+}
+.glam-shake {
+  animation: glamShake 0.42s ease-in-out;
+}
+@keyframes glamShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* ============================================================================
+   MODERN CUSTOM DROPDOWNS, DATE INPUTS & HOVER-SLIDABLE LOOKBOOK BAR
+   ============================================================================ */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 44px !important;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B87965' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+[data-theme="emerald"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E6C392' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+[data-theme="emerald"] input[type="date"] {
+  color-scheme: dark;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-gold) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 18%, transparent);
+}
+
+.book-this-look-btn {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.book-this-look-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  opacity: 0.94;
+}
+.book-this-look-btn:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================================
+   MOBILE RESPONSIVE POLISH (< 640px) — Header, Reviews, Booking & Slots
+   ============================================================================ */
+@media (max-width: 639px) {
+  .logo-crest-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  #mobile-menu .mobile-nav-link {
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  #mobile-menu .mobile-nav-link:active {
+    background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
+  }
+
+  /* Prevent iOS Safari zoom-on-focus on form inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Crisp compact hourly slot cards on narrow phones */
+  .slot-card {
+    padding: 10px 11px !important;
+    gap: 6px !important;
+  }
+  .slot-card .slot-time {
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  /* Full-width centered toast on phones */
+  #toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

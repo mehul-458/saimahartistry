@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141010" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="saimahartistry" />
+  <title>saimahartistry · Owner Mobile App</title>
+  <link rel="manifest" href="/admin-app/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/admin-app/icon.svg" />
+  <link rel="apple-touch-icon" href="/admin-app/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #141010;
+      --surface: #1E1717;
+      --surface-2: #281F1F;
+      --text: #F9F1EC;
+      --muted: #B6A19B;
+      --accent: #D9A08B;
+      --accent-ink: #141010;
+      --border: rgba(249, 241, 236, 0.1);
+      --glass: rgba(20, 16, 16, 0.82);
+      --ok: #34D399;
+      --danger: #F87171;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #F8F2EE;
+      --surface: #FFFFFF;
+      --surface-2: #EFE3DC;
+      --text: #2A1F1D;
+      --muted: #7C655E;
+      --accent: #B87965;
+      --accent-ink: #FFFFFF;
+      --border: rgba(42, 31, 29, 0.1);
+      --glass: rgba(248, 242, 238, 0.86);
+      --ok: #059669;
+      --danger: #DC2626;
+      --shadow: 0 12px 30px rgba(84, 52, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+      overscroll-behavior-y: contain;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      position: relative;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Glass Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 12px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-style: italic; font-size: 18px; color: var(--accent);
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); display: grid; place-items: center;
+      cursor: pointer; transition: transform 0.18s ease, border-color 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Cards & Pills */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .stat-val { font-size: 24px; font-weight: 600; line-height: 1.1; }
+    .stat-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 4px; }
+
+    .pill-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      white-space: nowrap; cursor: pointer; transition: all 0.2s;
+    }
+    .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    .btn-primary {
+      width: 100%; padding: 13px 18px; border-radius: 999px; border: none;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      cursor: pointer; transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .action-chip {
+      flex: 1; padding: 9px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      text-decoration: none; text-align: center; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .action-chip.wa { background: rgba(37, 211, 102, 0.14); color: #22C55E; border-color: rgba(37, 211, 102, 0.28); }
+    .action-chip.ok { background: rgba(16, 185, 129, 0.16); color: var(--ok); border-color: rgba(16, 185, 129, 0.3); }
+    .action-chip.danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border-color: rgba(239, 68, 68, 0.28); }
+
+    .input-field {
+      width: 100%; padding: 13px 15px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .input-field:focus { border-color: var(--accent); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge.live { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
+    .badge.pending { background: rgba(217, 160, 139, 0.18); color: var(--accent); }
+    .badge.cancelled { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 40;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .nav-item {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 7px 4px; border-radius: 14px; border: none; background: transparent;
+      color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-item.active { color: var(--accent); background: rgba(217, 160, 139, 0.12); }
+    .nav-dot {
+      position: absolute; top: 5px; right: 22%;
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: #E11D48; color: #fff; font-size: 9px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+    }
+    .nav-dot.show { display: inline-flex; }
+
+    /* Live Banner Toast */
+    .live-toast {
+      position: fixed; top: calc(74px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      width: calc(100% - 32px); max-width: 448px; z-index: 60;
+      background: var(--surface-2); border: 1px solid var(--accent);
+      border-radius: 18px; padding: 13px 16px; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(.22,1,.36,1);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .live-toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .view { padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .rev-img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Glass Bar -->
+    <header class="topbar">
+      <div class="brand-mark">
+        <div class="brand-badge serif">_sA</div>
+        <div>
+          <div class="serif" style="font-size: 20px; font-weight: 600; line-height: 1;">saimahartistry</div>
+          <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px;">
+            <span class="pulse-dot"></span> <span id="sync-status">Owner Atelier</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button id="refresh-btn" class="icon-btn" title="Refresh" aria-label="Refresh">↻</button>
+        <button id="theme-btn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">◐</button>
+        <button id="logout-btn" class="icon-btn hidden" title="Sign Out" aria-label="Sign Out">⏻</button>
+      </div>
+    </header>
+
+    <!-- Live Floating Notification Banner -->
+    <div id="live-toast" class="live-toast">
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(217,160,139,0.2); display: grid; place-items: center; color: var(--accent); flex-shrink: 0;">🔔</div>
+      <div style="flex: 1; min-width: 0;">
+        <div id="toast-title" style="font-size: 12px; font-weight: 700;">New Update</div>
+        <div id="toast-body" style="font-size: 11px; color: var(--muted); margin-top: 2px;"></div>
+      </div>
+    </div>
+
+    <!-- Sign In Screen -->
+    <main id="login-view" class="view" style="padding-top: 36px;">
+      <div class="card" style="padding: 24px;">
+        <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);">Private Owner Access</div>
+        <h1 class="serif" style="font-size: 32px; margin: 6px 0 6px; font-weight: 500;">Welcome back, Saimah</h1>
+        <p style="font-size: 12px; color: var(--muted); margin: 0 0 20px; line-height: 1.5;">Sign in with your Render Admin email and password to track live Bengaluru bookings and alerts.</p>
+        <form id="login-form" style="display: flex; flex-direction: column; gap: 12px;">
+          <input id="email" type="email" required autocomplete="username" placeholder="Admin Email" class="input-field" />
+          <input id="password" type="password" required autocomplete="current-password" placeholder="Admin Password" class="input-field" />
+          <button type="submit" id="login-submit" class="btn-primary" style="margin-top: 4px;">Unlock Owner App</button>
+          <div id="login-err" style="font-size: 12px; color: var(--danger); min-height: 16px;"></div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Authenticated App Views -->
+    <div id="app-views" class="hidden">
+      <!-- TAB 1: HOME / LIVE -->
+      <section id="tab-home" class="view">
+        <div id="notif-prompt-card" class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-color: var(--accent);">
+          <div>
+            <div style="font-size: 12px; font-weight: 700;">Enable Instant Booking Alerts</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Get notified with a chime the moment a client locks a slot.</div>
+          </div>
+          <button id="enable-notif-btn" class="pill active" style="flex-shrink: 0;">Turn On</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div id="stat-today" class="stat-val serif">0</div>
+            <div class="stat-lbl">Today</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-upcoming" class="stat-val serif">0</div>
+            <div class="stat-lbl">Active</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-pending" class="stat-val serif" style="color: var(--accent);">0</div>
+            <div class="stat-lbl">Reviews</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
+          <h2 class="serif" style="font-size: 22px; margin: 0;">Latest Bookings</h2>
+          <button id="see-all-bookings" style="background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer;">See all →</button>
+        </div>
+        <div id="home-bookings-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </section>
+
+      <!-- TAB 2: BOOKINGS -->
+      <section id="tab-bookings" class="view hidden">
+        <h2 class="serif" style="font-size: 26px; margin: 0;">Bengaluru Bookings</h2>
+        <div class="pill-row" id="booking-filters">
+          <button class="pill active" data-filter="active">Active</button>
+          <button class="pill" data-filter="today">Today</button>
+          <button class="pill" data-filter="all">All</button>
+          <button class="pill" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div id="all-bookings-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </section>
+
+      <!-- TAB 3: REVIEWS -->
+      <section id="tab-reviews" class="view hidden">
+        <h2 class="serif" style="font-size: 26px; margin: 0;">Client Reviews</h2>
+        <div class="pill-row" id="review-filters">
+          <button class="pill active" data-rfilter="pending">Pending Verification</button>
+          <button class="pill" data-rfilter="approved">Published Live</button>
+        </div>
+        <div id="reviews-container" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </section>
+
+      <!-- TAB 4: ALERTS & INSTALL -->
+      <section id="tab-alerts" class="view hidden">
+        <h2 class="serif" style="font-size: 26px; margin: 0;">Notifications &amp; Setup</h2>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Browser / PWA Alerts</div>
+              <div id="notif-status-text" style="font-size: 11px; color: var(--muted); margin-top: 2px;">Checking permission...</div>
+            </div>
+            <button id="test-notif-btn" class="pill active">Test Alert</button>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Booking Chime Sound</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Soft chime when a new client books</div>
+            </div>
+            <button id="sound-toggle-btn" class="pill active">On</button>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-size: 13px; font-weight: 700;">Install on Your Phone Home Screen</div>
+          <div style="font-size: 12px; color: var(--muted); line-height: 1.55;">
+            <strong>iPhone (Safari):</strong> Tap Share (↑) → <strong>Add to Home Screen</strong>.<br />
+            <strong>Android (Chrome):</strong> Tap Menu (⋮) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.
+          </div>
+          <div style="font-size: 11px; color: var(--accent); margin-top: 4px;">
+            Tip: For lock-screen push alerts even when the app is closed, set <code>NTFY_TOPIC</code> in Render and subscribe in the free <strong>ntfy</strong> mobile app.
+          </div>
+        </div>
+
+        <h3 class="serif" style="font-size: 20px; margin: 4px 0 0;">Recent Activity Feed</h3>
+        <div id="activity-feed" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Owner navigation">
+      <button class="nav-item active" data-tab="home">
+        <span style="font-size: 18px;">✦</span>
+        <span>Live</span>
+      </button>
+      <button class="nav-item" data-tab="bookings">
+        <span style="font-size: 18px;">◷</span>
+        <span>Bookings</span>
+        <span id="dot-bookings" class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="reviews">
+        <span style="font-size: 18px;">★</span>
+        <span>Reviews</span>
+        <span id="dot-reviews" class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="alerts">
+        <span style="font-size: 18px;">🔔</span>
+        <span>Alerts</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const SLOT_LABELS = {
+      '10:00':'10:00 AM','11:00':'11:00 AM','12:00':'12:00 PM','13:00':'1:00 PM','14:00':'2:00 PM','15:00':'3:00 PM',
+      '17:00':'5:00 PM','18:00':'6:00 PM','19:00':'7:00 PM','20:00':'8:00 PM','21:00':'9:00 PM',
+      'morning_10_15':'10:00 AM–3:00 PM','evening_17_21':'5:00 PM–9:00 PM'
+    };
+
+    const state = {
+      authed: false,
+      activeTab: 'home',
+      bookingFilter: 'active',
+      reviewFilter: 'pending',
+      bookings: [],
+      pendingReviews: [],
+      approvedReviews: [],
+      knownBookingIds: new Set(JSON.parse(localStorage.getItem('sa_known_bookings') || '[]')),
+      knownReviewIds: new Set(JSON.parse(localStorage.getItem('sa_known_reviews') || '[]')),
+      initialized: false,
+      soundOn: localStorage.getItem('sa_sound') !== 'off',
+      activity: []
+    };
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function istToday() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    }
+
+    function playChime() {
+      if (!state.soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.46);
+        });
+      } catch {}
+    }
+
+    let toastTimer = null;
+    function showBanner(title, body) {
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-body').textContent = body;
+      const el = document.getElementById('live-toast');
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 5200);
+    }
+
+    async function fireNotification(title, body) {
+      showBanner(title, body);
+      playChime();
+      state.activity.unshift({ title, body, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+      state.activity = state.activity.slice(0, 25);
+      renderActivity();
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          const reg = await navigator.serviceWorker?.getRegistration('/admin-app/');
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, { body, icon: '/admin-app/icon.svg', badge: '/admin-app/icon.svg', tag: 'sa-alert-' + Date.now() });
+            return;
+          }
+          new Notification(title, { body, icon: '/admin-app/icon.svg' });
+        } catch {}
+      }
+    }
+
+    function updateNotifUI() {
+      const statusEl = document.getElementById('notif-status-text');
+      const promptCard = document.getElementById('notif-prompt-card');
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Add to Home Screen to enable alerts';
+        promptCard.classList.add('hidden');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Enabled · Live alerts active';
+        promptCard.classList.add('hidden');
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Blocked in browser settings';
+        promptCard.classList.add('hidden');
+      } else {
+        statusEl.textContent = 'Tap Turn On to allow notifications';
+        promptCard.classList.remove('hidden');
+      }
+    }
+
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) return;
+      const perm = await Notification.requestPermission();
+      updateNotifUI();
+      if (perm === 'granted') {
+        fireNotification('Alerts Enabled', 'You will be notified immediately when a client books a slot.');
+      }
+    }
+
+    function cleanPhoneForWa(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    function renderBookingCard(b) {
+      const slotTxt = SLOT_LABELS[b.time_slot] || b.time_slot;
+      const isCancelled = b.payment_status === 'cancelled';
+      const waPhone = cleanPhoneForWa(b.phone);
+      const waMsg = encodeURIComponent(`Hi ${b.customer_name}, thank you for booking ${b.service_label} with saimahartistry on ${b.event_date} at ${slotTxt} IST in Bengaluru! Confirming your appointment details.`);
+      return `
+        <article class="card" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <div style="font-size: 16px; font-weight: 700;">${esc(b.customer_name)}</div>
+              <div style="font-size: 12px; color: var(--accent); margin-top: 2px; font-weight: 600;">${esc(b.service_label)} · ₹${Number(b.total_inr || 0).toLocaleString('en-IN')}</div>
+            </div>
+            <span class="badge ${isCancelled ? 'cancelled' : 'live'}">${esc(b.payment_status)}</span>
+          </div>
+          <div style="font-size: 12px; color: var(--muted); line-height: 1.5;">
+            <div>📅 <strong>${esc(b.event_date)}</strong> · ⏰ <strong>${esc(slotTxt)} IST</strong></div>
+            <div>📍 ${esc(b.location)}</div>
+            ${b.notes ? `<div style="margin-top: 4px; font-style: italic;">“${esc(b.notes)}”</div>` : ''}
+          </div>
+          <div style="display: flex; gap: 8px; padding-top: 4px;">
+            <a href="tel:${esc(b.phone)}" class="action-chip">📞 Call</a>
+            <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="action-chip wa">💬 WhatsApp</a>
+            <a href="mailto:${esc(b.email)}" class="action-chip">✉️ Email</a>
+          </div>
+          ${!isCancelled ? `<button data-cancel="${b.id}" class="action-chip danger" style="width: 100%;">Cancel &amp; Free ${esc(slotTxt)} Slot</button>` : ''}
+        </article>`;
+    }
+
+    function bindBookingButtons(container) {
+      container.querySelectorAll('[data-cancel]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Cancel this booking and make the slot available again immediately?')) return;
+          btn.disabled = true; btn.textContent = 'Freeing Slot...';
+          const res = await fetch('/api/admin/bookings/' + btn.dataset.cancel + '/cancel', { method: 'POST' });
+          if (res.ok) {
+            showBanner('Slot Freed', 'The time slot is now Available again for clients.');
+            loadData(true);
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      const today = istToday();
+      const activeBookings = state.bookings.filter(b => b.payment_status !== 'cancelled');
+      const todayBookings = activeBookings.filter(b => b.event_date === today);
+
+      document.getElementById('stat-today').textContent = todayBookings.length;
+      document.getElementById('stat-upcoming').textContent = activeBookings.length;
+      document.getElementById('stat-pending').textContent = state.pendingReviews.length;
+
+      const dotBk = document.getElementById('dot-bookings');
+      dotBk.textContent = todayBookings.length;
+      dotBk.classList.toggle('show', todayBookings.length > 0);
+
+      const dotRev = document.getElementById('dot-reviews');
+      dotRev.textContent = state.pendingReviews.length;
+      dotRev.classList.toggle('show', state.pendingReviews.length > 0);
+
+      // Home latest bookings
+      const homeList = document.getElementById('home-bookings-list');
+      const latest = [...activeBookings].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
+      homeList.innerHTML = latest.length
+        ? latest.map(renderBookingCard).join('')
+        : '<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">No active Bengaluru bookings yet. New bookings will alert you here instantly.</div>';
+      bindBookingButtons(homeList);
+
+      // Filtered bookings tab
+      let filtered = state.bookings;
+      if (state.bookingFilter === 'active') filtered = activeBookings;
+      else if (state.bookingFilter === 'today') filtered = todayBookings;
+      else if (state.bookingFilter === 'cancelled') filtered = state.bookings.filter(b => b.payment_status === 'cancelled');
+
+      const allList = document.getElementById('all-bookings-list');
+      allList.innerHTML = filtered.length
+        ? filtered.map(renderBookingCard).join('')
+        : '<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">No bookings in this view.</div>';
+      bindBookingButtons(allList);
+
+      // Reviews tab
+      const revList = state.reviewFilter === 'pending' ? state.pendingReviews : state.approvedReviews;
+      const revBox = document.getElementById('reviews-container');
+      if (!revList.length) {
+        revBox.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">No ${state.reviewFilter} reviews right now.</div>`;
+      } else {
+        revBox.innerHTML = revList.map(r => `
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14px;">${esc(r.name)}</strong>
+              <span style="color:var(--accent); font-size:13px;">${'★'.repeat(r.rating)}</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(r.service)}</div>
+            <p style="font-size:13px; margin:10px 0 6px; line-height:1.5;">${esc(r.comment)}</p>
+            ${r.photoUrl ? `<img src="${r.photoUrl}" class="rev-img" alt="Client look" />` : ''}
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              ${state.reviewFilter === 'pending'
+                ? `<button data-approve="${r.id}" class="action-chip ok">✓ Approve &amp; Publish</button>
+                   <button data-reject="${r.id}" class="action-chip danger">✕ Reject</button>`
+                : `<button data-delete="${r.id}" class="action-chip danger">🗑 Delete Permanently</button>`}
+            </div>
+          </article>`).join('');
+
+        revBox.querySelectorAll('[data-approve]').forEach(btn => btn.addEventListener('click', async () => {
+          btn.disabled = true; btn.textContent = 'Publishing...';
+          const res = await fetch('/api/admin/reviews/' + btn.dataset.approve + '/approve', { method: 'POST' });
+          if (res.ok) { showBanner('Published', 'Review & photo are now live on your site.'); loadData(true); }
+        }));
+        revBox.querySelectorAll('[data-reject]').forEach(btn => btn.addEventListener('click', async () => {
+          btn.disabled = true; btn.textContent = 'Removing...';
+          const res = await fetch('/api/admin/reviews/' + btn.dataset.reject + '/reject', { method: 'POST' });
+          if (res.ok) { showBanner('Rejected', 'Pending review deleted.'); loadData(true); }
+        }));
+        revBox.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!confirm('Permanently delete this review and photo?')) return;
+          btn.disabled = true; btn.textContent = 'Deleting...';
+          const res = await fetch('/api/admin/reviews/' + btn.dataset.delete, { method: 'DELETE' });
+          if (res.ok) { showBanner('Deleted', 'Removed from site and Supabase.'); loadData(true); }
+        }));
+      }
+      renderActivity();
+    }
+
+    function renderActivity() {
+      const box = document.getElementById('activity-feed');
+      if (!state.activity.length) {
+        box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); font-size:12px;">Live alerts will appear here as clients book or submit reviews.</div>';
+        return;
+      }
+      box.innerHTML = state.activity.map(a => `
+        <div class="card" style="padding:12px 14px; display:flex; justify-content:space-between; gap:10px; align-items:center;">
+          <div>
+            <div style="font-size:12px; font-weight:700;">${esc(a.title)}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(a.body)}</div>
+          </div>
+          <span style="font-size:10px; color:var(--accent); white-space:nowrap;">${esc(a.time)}</span>
+        </div>`).join('');
+    }
+
+    async function loadData(silent = false) {
+      const [rRes, bRes] = await Promise.all([
+        fetch('/api/admin/reviews', { cache: 'no-store' }),
+        fetch('/api/admin/bookings', { cache: 'no-store' })
+      ]);
+
+      if (rRes.status === 401 || rRes.status === 403 || bRes.status === 401 || bRes.status === 403) {
+        state.authed = false;
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('app-views').classList.add('hidden');
+        document.getElementById('bottom-nav').classList.add('hidden');
+        document.getElementById('logout-btn').classList.add('hidden');
+        return;
+      }
+
+      state.authed = true;
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-views').classList.remove('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+
+      const rData = await rRes.json();
+      const bData = await bRes.json();
+      state.pendingReviews = rData.reviews || [];
+      state.approvedReviews = rData.approved || [];
+      state.bookings = bData.bookings || [];
+
+      // Detect brand new bookings or reviews for real-time notifications
+      if (state.initialized) {
+        for (const b of state.bookings) {
+          if (!state.knownBookingIds.has(b.id) && b.payment_status !== 'cancelled') {
+            const slotTxt = SLOT_LABELS[b.time_slot] || b.time_slot;
+            fireNotification(
+              `New Booking: ${b.customer_name}`,
+              `${b.service_label} · ${b.event_date} at ${slotTxt} IST (${b.location})`
+            );
+          }
+        }
+        for (const r of state.pendingReviews) {
+          if (!state.knownReviewIds.has(r.id)) {
+            fireNotification(`New Client Review: ${r.name}`, `${'★'.repeat(r.rating)} · Tap Reviews to approve`);
+          }
+        }
+      }
+
+      state.bookings.forEach(b => state.knownBookingIds.add(b.id));
+      state.pendingReviews.forEach(r => state.knownReviewIds.add(r.id));
+      localStorage.setItem('sa_known_bookings', JSON.stringify([...state.knownBookingIds].slice(-300)));
+      localStorage.setItem('sa_known_reviews', JSON.stringify([...state.knownReviewIds].slice(-300)));
+      state.initialized = true;
+
+      document.getElementById('sync-status').textContent = 'Live · ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      renderAll();
+      if (!silent) updateNotifUI();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['home', 'bookings', 'reviews', 'alerts'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Theme
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('theme-color-meta').setAttribute('content', t === 'dark' ? '#141010' : '#F8F2EE');
+      localStorage.setItem('sa_admin_theme', t);
+    }
+    applyTheme(localStorage.getItem('sa_admin_theme') || 'dark');
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('refresh-btn').addEventListener('click', () => loadData());
+    document.getElementById('see-all-bookings').addEventListener('click', () => switchTab('bookings'));
+    document.getElementById('enable-notif-btn').addEventListener('click', requestNotifPermission);
+    document.getElementById('test-notif-btn').addEventListener('click', async () => {
+      if ('Notification' in window && Notification.permission !== 'granted') await requestNotifPermission();
+      fireNotification('Test Booking Alert', 'Ananya booked Bridal Makeup · 11:00 AM IST (Indiranagar)');
+    });
+
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    function syncSoundBtn() {
+      soundBtn.textContent = state.soundOn ? 'On' : 'Off';
+      soundBtn.classList.toggle('active', state.soundOn);
+    }
+    syncSoundBtn();
+    soundBtn.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      localStorage.setItem('sa_sound', state.soundOn ? 'on' : 'off');
+      syncSoundBtn();
+      if (state.soundOn) playChime();
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+      state.bookingFilter = btn.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderAll();
+    }));
+    document.querySelectorAll('[data-rfilter]').forEach(btn => btn.addEventListener('click', () => {
+      state.reviewFilter = btn.dataset.rfilter;
+      document.querySelectorAll('[data-rfilter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderAll();
+    }));
+
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      document.getElementById('login-err').textContent = '';
+      const btn = document.getElementById('login-submit');
+      btn.disabled = true; btn.textContent = 'Signing In...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById('login-err').textContent = data.error || 'Invalid email or password.';
+        } else {
+          await loadData();
+        }
+      } catch {
+        document.getElementById('login-err').textContent = 'Network error. Please try again.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Unlock Owner App';
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      loadData();
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/admin-app/sw.js', { scope: '/admin-app/' }).catch(() => {});
+    }
+
+    loadData();
+    setInterval(() => {
+      if (state.authed && document.visibilityState === 'visible') loadData(true);
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (state.authed && document.visibilityState === 'visible') loadData(true);
+    });
+  </script>
+</body>
+</html>

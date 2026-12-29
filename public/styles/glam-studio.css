@@ -1,0 +1,234 @@
+/* ============================================================================
+   saimahartistry — Play Studio (Fashion Show Makeup & Care Game) Stylesheet
+   ============================================================================ */
+
+.glam-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .glam-studio-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 28px;
+  }
+}
+
+.glam-panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: var(--shadow-editorial);
+}
+
+@media (min-width: 640px) {
+  .glam-panel-card {
+    padding: 26px;
+  }
+}
+
+/* Segmented Top Tab Rail */
+.glam-tab-rail {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.glam-tab-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.glam-tab-btn {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glam-tab-btn:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-gold) 10%, transparent);
+}
+
+.glam-tab-btn.is-active {
+  background: var(--accent-gold);
+  color: #111010;
+  font-weight: 600;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-gold) 30%, transparent);
+}
+
+/* Makeup Sub-Category Dock */
+.glam-subtabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.glam-subtab-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.glam-subtab-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.glam-subtab-btn.is-active {
+  background: color-mix(in srgb, var(--accent-gold) 18%, var(--bg-primary));
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Luxury Cosmetic Swatch Cards */
+.glam-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .glam-swatch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.glam-swatch-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.glam-swatch-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-gold) 65%, transparent);
+}
+
+.glam-swatch-card:active {
+  transform: scale(0.97);
+}
+
+.glam-swatch-card.is-selected {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 11%, var(--bg-primary));
+  box-shadow: 0 0 0 1px var(--accent-gold), 0 10px 24px color-mix(in srgb, var(--accent-gold) 16%, transparent);
+}
+
+.glam-swatch-pan {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.32), 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.glam-swatch-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.glam-swatch-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.glam-check-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent-gold);
+  color: #111010;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* Café Treat Cards */
+.glam-treat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+.glam-treat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold);
+}
+.glam-treat-card:active {
+  transform: scale(0.96);
+}
+
+/* Curated Look Summary Pill Bar */
+.glam-summary-strip {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.glam-summary-strip strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+}

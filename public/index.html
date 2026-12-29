@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>saimahartistry — Luxury Bridal Makeup &amp; Editorial Hair · Bengaluru</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css?v=7" />
+  <link rel="stylesheet" href="/styles/glam-studio.css?v=7" />
+</head>
+<body data-theme="ivory">
+
+  <div id="scroll-progress"></div>
+
+  <!-- Replayable Editorial Preloader Curtain -->
+  <div id="preloader-overlay" aria-hidden="true">
+    <svg viewBox="0 0 80 80" class="w-20 h-20 mb-4" aria-hidden="true">
+      <polygon points="40,4 71,22 71,58 40,76 9,58 9,22" fill="none" stroke="#E6C392" stroke-width="1.6"/>
+      <polygon points="40,10 65,24.5 65,55.5 40,70 15,55.5 15,24.5" fill="none" stroke="#E6C392" stroke-width="0.8" opacity="0.5"/>
+      <path d="M40 12 L41.8 16.2 L46 18 L41.8 19.8 L40 24 L38.2 19.8 L34 18 L38.2 16.2 Z" fill="#E6C392"/>
+      <text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="27" fill="#F7F1EB" letter-spacing="-1">_sA</text>
+    </svg>
+    <div class="font-serif-editorial text-4xl sm:text-6xl italic tracking-wide mb-5">saimahartistry</div>
+    <div class="w-44 h-[2px] bg-white/15 rounded-full overflow-hidden mb-3">
+      <div id="preloader-bar" class="h-full bg-[#B87965] w-0 transition-all duration-100"></div>
+    </div>
+    <div id="preloader-percent" class="text-xs tracking-[0.25em] text-white/70 tabular-nums">0%</div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header sticky top-0 z-50 border-b transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#top" class="logo-anchor flex items-center gap-2 sm:gap-3 min-w-0">
+        <span class="logo-crest-badge shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-7 h-7 sm:w-9 sm:h-9" aria-hidden="true">
+            <polygon points="32,3 57,17 57,47 32,61 7,47 7,17" fill="none" stroke="var(--accent-gold)" stroke-width="1.5" opacity="0.9"/>
+            <polygon points="32,8 52,19.5 52,44.5 32,56 12,44.5 12,19.5" fill="none" stroke="var(--accent-gold)" stroke-width="0.7" opacity="0.45"/>
+            <path d="M32 9 L33.4 12.6 L37 14 L33.4 15.4 L32 19 L30.6 15.4 L27 14 L30.6 12.6 Z" fill="var(--accent-gold)"/>
+            <text x="32" y="40" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="22" fill="var(--text-primary)" letter-spacing="-1">_sA</text>
+          </svg>
+        </span>
+        <span class="leading-tight min-w-0">
+          <span class="block font-serif-editorial text-lg sm:text-2xl tracking-tight font-medium truncate">saimahartistry</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.24em]" style="color: var(--accent-gold);">Bengaluru Atelier</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm" style="color: var(--text-muted);">
+        <a href="#about" class="hover:text-[var(--text-primary)] transition-colors">About</a>
+        <a href="#fan-showcase" class="hover:text-[var(--text-primary)] transition-colors">Atelier Edit</a>
+        <a href="#lookbook" class="hover:text-[var(--text-primary)] transition-colors">Lookbook</a>
+        <a href="#transformation" class="hover:text-[var(--text-primary)] transition-colors">Before &amp; After</a>
+        <a href="#gallery" class="hover:text-[var(--text-primary)] transition-colors">Gallery</a>
+        <a href="#play-studio" class="inline-flex items-center gap-1 font-medium hover:opacity-80 transition-opacity" style="color: var(--accent-gold);">Play ✨</a>
+        <a href="#reviews" class="hover:text-[var(--text-primary)] transition-colors">Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-xs border transition-all" style="border-color: var(--border-soft); background: var(--bg-secondary);">
+          <span id="theme-icon-wrap" class="inline-flex"><i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent-gold);"></i></span>
+          <span id="theme-label" class="hidden sm:inline">Emerald</span>
+        </button>
+
+        <button id="open-booking-nav" type="button" class="btn-magnetic px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-medium tracking-wide whitespace-nowrap" style="background: var(--text-primary); color: var(--bg-primary);">
+          Book Slot
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl border" style="border-color: var(--border-soft); background: var(--bg-secondary);">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-3.5 space-y-1 text-sm shadow-2xl backdrop-blur-xl" style="background: var(--bg-glass); border-color: var(--border-soft);">
+      <a href="#about" class="block py-1.5 mobile-nav-link">About Saimah</a>
+      <a href="#fan-showcase" class="block py-1.5 mobile-nav-link">The Atelier Edit</a>
+      <a href="#lookbook" class="block py-1.5 mobile-nav-link">Signature Lookbook</a>
+      <a href="#transformation" class="block py-1.5 mobile-nav-link">Before &amp; After</a>
+      <a href="#gallery" class="block py-1.5 mobile-nav-link">Hairstyle Gallery</a>
+      <a href="#play-studio" class="block py-1.5 mobile-nav-link font-medium" style="color: var(--accent-gold);">Play · Glam Makeup Studio ✨</a>
+      <a href="#reviews" class="block py-1.5 mobile-nav-link">Client Reviews</a>
+      <a href="#book" class="block py-1.5 mobile-nav-link font-medium" style="color: var(--accent-gold);">Reserve a Bengaluru Slot</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.2em] uppercase border" style="border-color: var(--border-soft); background: var(--bg-secondary); color: var(--accent-gold);">
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--accent-gold);"></span>
+          Bengaluru Bridal &amp; Editorial Beautician
+        </div>
+
+        <h1 class="font-serif-editorial text-5xl sm:text-6xl xl:text-7xl leading-[1.03] tracking-tight font-normal">
+          <span id="wave-headline" class="block">saimahartistry</span>
+          <span class="block italic text-3xl sm:text-5xl xl:text-6xl mt-1" style="color: var(--accent-gold);">Sculpting Light, Skin &amp; Grace</span>
+        </h1>
+
+        <p class="max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed" style="color: var(--text-muted);">
+          Bespoke bridal radiance, soft-glam engagement artistry, luminous party looks, and architectural floral hairstyling across Bengaluru — designed to feel breathable in person and timeless on camera.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#book" class="btn-magnetic inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium shadow-lg" style="background: var(--text-primary); color: var(--bg-primary);">
+            <span>Reserve Your Date</span>
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          </a>
+          <a href="#play-studio" class="btn-magnetic inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium border" style="border-color: var(--accent-gold); background: color-mix(in srgb, var(--accent-gold) 12%, var(--bg-card));">
+            <span>Play Makeup Studio</span>
+            <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-gold);"></i>
+          </a>
+          <a href="#lookbook" class="btn-magnetic inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium border" style="border-color: var(--border-soft); background: var(--bg-card);">
+            <span>Lookbook</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4" style="color: var(--accent-gold);"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t" style="border-color: var(--border-soft);">
+          <div>
+            <div class="font-serif-editorial text-3xl sm:text-4xl font-medium tabular-nums"><span class="counter-num" data-target="480">0</span>+</div>
+            <div class="text-[11px] uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Brides Styled</div>
+          </div>
+          <div>
+            <div class="font-serif-editorial text-3xl sm:text-4xl font-medium tabular-nums"><span class="counter-num" data-target="8">0</span>+</div>
+            <div class="text-[11px] uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Years Artistry</div>
+          </div>
+          <div>
+            <div class="font-serif-editorial text-3xl sm:text-4xl font-medium tabular-nums"><span class="counter-num" data-target="160">0</span>+</div>
+            <div class="text-[11px] uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Hair Couture</div>
+          </div>
+          <div>
+            <div class="font-serif-editorial text-3xl sm:text-4xl font-medium tabular-nums"><span class="counter-num" data-target="100">0</span>%</div>
+            <div class="text-[11px] uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Skin-First Base</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="v-stream-wrap relative h-[360px] sm:h-[460px] lg:h-[500px] grid grid-cols-2 gap-3 overflow-hidden rounded-3xl p-2 border" style="border-color: var(--border-soft); background: var(--bg-secondary);">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-14 z-10" style="background: linear-gradient(to bottom, var(--bg-secondary), transparent);"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 z-10" style="background: linear-gradient(to top, var(--bg-secondary), transparent);"></div>
+          <div class="absolute bottom-3 left-3 right-3 z-20 px-4 py-2.5 rounded-2xl border flex items-center justify-between text-xs backdrop-blur-md" style="background: var(--bg-glass); border-color: var(--border-soft);">
+            <span class="font-medium">Bengaluru Bridal Couture</span>
+            <span class="uppercase tracking-[0.18em] text-[10px]" style="color: var(--accent-gold);">Live Hourly Slots</span>
+          </div>
+
+          <div class="overflow-hidden h-full">
+            <div class="v-stream-up">
+              <img src="/assets/bridal-ivory.jpg" alt="Ivory Bridal Look" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/engagement-rose.jpg" alt="Engagement Soft Glam" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/hair-mogra.jpg" alt="Mogra Bridal Chignon" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/bridal-ivory.jpg" alt="Ivory Bridal Look" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/engagement-rose.jpg" alt="Engagement Soft Glam" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/hair-mogra.jpg" alt="Mogra Bridal Chignon" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+            </div>
+          </div>
+
+          <div class="overflow-hidden h-full">
+            <div class="v-stream-down">
+              <img src="/assets/bridal-gold.jpg" alt="Regal Gold Bridal" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/party-bronze.jpg" alt="Bronze Party Smokey" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/hair-waves.jpg" alt="Hollywood Glam Waves" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/bridal-gold.jpg" alt="Regal Gold Bridal" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/party-bronze.jpg" alt="Bronze Party Smokey" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+              <img src="/assets/hair-waves.jpg" alt="Hollywood Glam Waves" class="w-full h-48 sm:h-56 object-cover rounded-2xl shadow-sm" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEER RIDGE -->
+  <section aria-label="Atelier Deer Silhouette" class="relative w-full overflow-hidden select-none" style="background: var(--ridge-sky);">
+    <div id="deer-stage" class="relative w-full h-32 sm:h-40 cursor-pointer">
+      <canvas id="deer-canvas" class="block w-full h-full"></canvas>
+    </div>
+  </section>
+
+  <!-- ABOUT ME SECTION -->
+  <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-5 reveal-up">
+        <div class="relative max-w-sm mx-auto">
+          <div class="aspect-[3/4] rounded-3xl overflow-hidden border shadow-xl" style="border-color: var(--border-soft);">
+            <img src="/assets/bridal-ivory.jpg" alt="Saimah — Lead Makeup Artist at saimahartistry" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-4 -right-3 sm:-right-5 px-4 py-3 rounded-2xl border shadow-lg backdrop-blur-md" style="background: var(--bg-glass); border-color: var(--border-soft);">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl border grid place-items-center font-serif-editorial text-lg font-semibold" style="border-color: var(--accent-gold); color: var(--accent-gold);">_sA</span>
+              <div>
+                <div class="text-xs font-semibold">Certified Pro MUA</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">Bengaluru, Karnataka</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5 reveal-up">
+        <p class="text-xs uppercase tracking-[0.28em]" style="color: var(--accent-gold);">About the Artist</p>
+        <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal leading-tight">Hi, I’m Saimah — Founder of saimahartistry</h2>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+          Based in Bengaluru, Karnataka, I specialize in luminous, skin-first bridal makeup, modern engagement glam, and sculptural floral hairstyling. Over the past 8+ years, I’ve styled 480+ brides and celebratory clients using luxury international formulas curated for Indian undertones and long wedding days.
+        </p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+          My studio approach is calm, unhurried, and personal — I accept only two dedicated bookings per day (Morning &amp; Evening slots) so every client receives undivided artistry.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-[11px] uppercase tracking-wider mb-1" style="color: var(--accent-gold);">Service Area</div>
+            <div class="text-sm font-medium">Bengaluru, Karnataka</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">In-studio &amp; On-venue</div>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-[11px] uppercase tracking-wider mb-1" style="color: var(--accent-gold);">Daily Hours</div>
+            <div class="text-sm font-medium">10 AM–3 PM · 5 PM–9 PM</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">1 Client Per Session</div>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-[11px] uppercase tracking-wider mb-1" style="color: var(--accent-gold);">Kit &amp; Hygiene</div>
+            <div class="text-sm font-medium">Luxury Pro Brands</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-muted);">100% Sanitized Tools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KINETIC MARQUEE -->
+  <div class="border-y py-3.5 overflow-hidden" style="border-color: var(--border-soft); background: var(--bg-primary);">
+    <div class="marquee-track font-serif-editorial italic text-xl sm:text-2xl tracking-wide" style="color: var(--text-muted);">
+      <span class="mx-6">Bridal Couture Makeup</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Engagement Soft Glam</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Party &amp; Reception Luxe</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Editorial Hair &amp; Floral Updos</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Before &amp; After Transformations</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Bridal Couture Makeup</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Engagement Soft Glam</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Party &amp; Reception Luxe</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Editorial Hair &amp; Floral Updos</span><span style="color: var(--accent-gold);">✦</span>
+      <span class="mx-6">Before &amp; After Transformations</span><span style="color: var(--accent-gold);">✦</span>
+    </div>
+  </div>
+
+  <!-- PINNED SCROLL FAN-OUT SHOWCASE -->
+  <section id="fan-showcase" class="fan-scroll-track" style="background: var(--bg-secondary);">
+    <div class="fan-sticky-stage px-4">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8 z-20">
+        <p class="text-xs uppercase tracking-[0.28em] mb-2" style="color: var(--accent-gold);">The Atelier Edit</p>
+        <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal">Seven Signatures of Radiance</h2>
+        <p class="text-sm mt-2 max-w-lg mx-auto" style="color: var(--text-muted);">From luminous bridal veils to velvet evening glam and fresh floral hair couture, every look is sculpted for timeless presence.</p>
+      </div>
+      <div id="fan-stage-container" class="relative w-full max-w-6xl h-[270px] sm:h-[340px] lg:h-[380px] flex items-center justify-center"></div>
+    </div>
+  </section>
+
+  <!-- CURATED LOOKBOOK -->
+  <section id="lookbook" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+      <div>
+        <p class="text-xs uppercase tracking-[0.28em] mb-2" style="color: var(--accent-gold);">Curated Portfolio</p>
+        <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal">Signature Looks &amp; Artistry</h2>
+        <p class="text-sm mt-2 max-w-lg" style="color: var(--text-muted);">Bespoke bridal, engagement, party, and hairstyling compositions tailored to skin undertone, outfit embroidery, and celebration lighting.</p>
+      </div>
+
+      <div id="lookbook-filters" class="filter-track self-start lg:self-auto max-w-full">
+        <div id="filter-sliding-bg" class="filter-sliding-bg"></div>
+        <button type="button" data-filter="all" class="look-filter-btn is-active px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium">All Looks</button>
+        <button type="button" data-filter="bridal" class="look-filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium">Bridal Makeup</button>
+        <button type="button" data-filter="engagement" class="look-filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium">Engagement</button>
+        <button type="button" data-filter="party" class="look-filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium">Party Makeup</button>
+        <button type="button" data-filter="hairstyle" class="look-filter-btn px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium">Hairstyle</button>
+      </div>
+    </div>
+
+    <div id="lookbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+  </section>
+
+  <!-- BEFORE & AFTER TRANSFORMATION -->
+  <section id="transformation" class="py-16 sm:py-24 border-y" style="background: var(--bg-secondary); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-6 reveal-up">
+        <div id="ba-slider" class="ba-container aspect-[3/4] max-w-md mx-auto shadow-2xl">
+          <img src="/assets/transform-after.jpg" alt="After Bridal Soft Glam" class="w-full h-full object-cover block" draggable="false" />
+          <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full text-[11px] uppercase tracking-widest backdrop-blur-md bg-black/45 text-white">After Glam</span>
+
+          <div id="ba-before-wrap" class="ba-after-clip" style="clip-path: inset(0 50% 0 0);">
+            <img src="/assets/transform-before.jpg" alt="Before Natural Bare Skin" class="w-full h-full object-cover block" draggable="false" />
+            <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[11px] uppercase tracking-widest backdrop-blur-md bg-black/45 text-white">Before</span>
+          </div>
+
+          <div id="ba-line" class="ba-handle-line" style="left: 50%;"></div>
+          <div id="ba-knob" class="ba-handle-knob" style="left: 50%;" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 mt-5">
+          <button type="button" data-ba-pos="100" class="ba-preset-btn px-3.5 py-1.5 rounded-full text-xs border transition-colors" style="border-color: var(--border-soft); background: var(--bg-card);">Before</button>
+          <button type="button" data-ba-pos="50" class="ba-preset-btn px-3.5 py-1.5 rounded-full text-xs border transition-colors" style="border-color: var(--accent-gold); background: var(--bg-card);">50 / 50</button>
+          <button type="button" data-ba-pos="0" class="ba-preset-btn px-3.5 py-1.5 rounded-full text-xs border transition-colors" style="border-color: var(--border-soft); background: var(--bg-card);">After</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6 reveal-up">
+        <p class="text-xs uppercase tracking-[0.28em]" style="color: var(--accent-gold);">Before &amp; After Transformation</p>
+        <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal leading-tight">Enhancement Without Masking Your Identity</h2>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+          Every bridal and evening base is layered in sheer, breathable veils so real skin texture glows effortlessly through studio flashes and 14-hour celebrations.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-xs uppercase tracking-wider mb-1" style="color: var(--accent-gold);">01 · Glass Skin Prep</div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Cryo-sculpting prep, hyaluronic barrier hydration, and pore-blurring silk primer.</p>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-xs uppercase tracking-wider mb-1" style="color: var(--accent-gold);">02 · Soft-Focus Sculpt</div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Undertone-matched complexion with cream rosewood blush and champagne radiance.</p>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-xs uppercase tracking-wider mb-1" style="color: var(--accent-gold);">03 · Lifted Eye Framing</div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Individual knotted lash clusters and diffused micro-wing liner tailored to eye shape.</p>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background: var(--bg-card); border-color: var(--border-soft);">
+            <div class="text-xs uppercase tracking-wider mb-1" style="color: var(--accent-gold);">04 · Sweat &amp; Flash Proof</div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Zero-flashback translucent setting mist engineered for Bengaluru weather &amp; photography.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED HAIRSTYLE & STUDIO GALLERY -->
+  <section id="gallery" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal-up">
+      <div>
+        <p class="text-xs uppercase tracking-[0.28em] mb-2" style="color: var(--accent-gold);">Hairstyle &amp; Editorial Archive</p>
+        <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal">Hairstyle &amp; Studio Gallery</h2>
+        <p class="text-sm mt-2 max-w-xl" style="color: var(--text-muted);">Fresh mogra chignons, Hollywood glam waves, bridal braids, and close-up makeup portraits curated exclusively by saimahartistry.</p>
+      </div>
+
+      <div class="inline-flex p-1 rounded-full border self-start md:self-auto" style="border-color: var(--border-soft); background: var(--bg-secondary);">
+        <button id="view-horizontal-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all filter-pill-active">Horizontal</button>
+        <button id="view-grid-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Grid</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div id="gallery-filters" class="flex flex-wrap gap-2">
+        <button type="button" data-gfilter="all" class="gallery-filter-btn filter-pill-active px-3.5 py-1.5 rounded-full text-xs border" style="border-color: var(--border-soft);">All Gallery</button>
+        <button type="button" data-gfilter="hairstyle" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs border" style="border-color: var(--border-soft);">Hairstyles</button>
+        <button type="button" data-gfilter="bridal" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs border" style="border-color: var(--border-soft);">Bridal &amp; Engagement</button>
+        <button type="button" data-gfilter="party" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs border" style="border-color: var(--border-soft);">Party Glam</button>
+      </div>
+
+      <div id="gallery-scroll-controls" class="flex items-center gap-2">
+        <button id="gal-prev-btn" type="button" aria-label="Scroll gallery left" class="w-9 h-9 rounded-full border flex items-center justify-center hover:border-[var(--accent-gold)] transition-colors" style="border-color: var(--border-soft); background: var(--bg-card);">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button id="gal-next-btn" type="button" aria-label="Scroll gallery right" class="w-9 h-9 rounded-full border flex items-center justify-center hover:border-[var(--accent-gold)] transition-colors" style="border-color: var(--border-soft); background: var(--bg-card);">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="gallery-container" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory scroll-smooth"></div>
+  </section>
+
+  <!-- MODERATED CLIENT REVIEWS -->
+
+  <!-- INTERACTIVE PLAY SECTION: FASHION SHOW MAKEUP & CARE STUDIO -->
+  <section id="play-studio" class="py-16 sm:py-24 border-t" style="background: var(--bg-primary); border-color: var(--border-soft);">
+    <div id="glam-studio-app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-up">
+        <div>
+          <span class="text-xs uppercase tracking-[0.26em]" style="color: var(--accent-gold);">Interactive Fashion Show</span>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl mt-2">Play · Saimah’s Glam Studio</h2>
+          <p class="text-sm sm:text-base mt-2 max-w-2xl" style="color: var(--text-muted);">
+            Care for your bride before showtime — serve her chai or treats when she’s hungry, customize her skin tone, bridal makeup, hairstyle, and couture lehenga, then walk the runway.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="glam-random-btn" class="px-4 py-2 rounded-full text-xs font-medium border transition-all" style="border-color: var(--border-soft); background: var(--bg-card);">✨ Surprise Look</button>
+          <button type="button" id="glam-reset-btn" class="px-4 py-2 rounded-full text-xs font-medium border transition-all" style="border-color: var(--border-soft); background: var(--bg-secondary);">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="glam-stage-box" class="lg:col-span-5 relative rounded-3xl border p-4 sm:p-6 overflow-hidden reveal-up" style="background: var(--bg-card); border-color: var(--border-soft); box-shadow: var(--shadow-editorial);">
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="p-2.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-soft);">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="font-medium">🍓 Hunger</span>
+                <span id="glam-hunger-pct" class="tabular-nums font-semibold" style="color: var(--accent-gold);">28%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-secondary);">
+                <div id="glam-hunger-bar" class="h-full rounded-full transition-all duration-500" style="width: 28%; background: var(--accent-gold);"></div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-soft);">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="font-medium">☕ Hydration</span>
+                <span id="glam-thirst-pct" class="tabular-nums font-semibold" style="color: var(--accent-rose);">32%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-secondary);">
+                <div id="glam-thirst-bar" class="h-full rounded-full transition-all duration-500" style="width: 32%; background: var(--accent-rose);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="glam-speech-bubble" class="text-xs px-3.5 py-2.5 rounded-2xl border mb-2 text-center font-medium transition-all" style="background: var(--bg-secondary); border-color: var(--border-soft);">
+            I’m feeling hungry before my bridal glam! Give me a snack or drink first 🍓☕
+          </div>
+
+          <div id="glam-model-canvas" class="relative min-h-[320px] sm:min-h-[360px] flex items-center justify-center"></div>
+          <div id="glam-look-summary" class="glam-summary-strip"></div>
+
+          <button type="button" id="glam-runway-btn" class="btn-magnetic w-full mt-3 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-md" style="background: var(--text-primary); color: var(--bg-primary);">
+            Walk the Runway ✨
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl border p-4 sm:p-6 space-y-4 reveal-up" style="background: var(--bg-card); border-color: var(--border-soft); box-shadow: var(--shadow-editorial);">
+          <div id="glam-tabs" class="flex gap-2 overflow-x-auto pb-1"></div>
+          <div id="glam-panel" class="min-h-[260px]"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="py-12 sm:py-24 border-t" style="background: var(--bg-secondary); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal-up">
+        <div>
+          <p class="text-xs uppercase tracking-[0.28em] mb-2" style="color: var(--accent-gold);">Verified Client Love</p>
+          <h2 class="font-serif-editorial text-4xl sm:text-5xl font-normal">Bridal Notes &amp; Reviews</h2>
+          <p class="text-sm mt-2 max-w-xl" style="color: var(--text-muted);">Share your experience and celebration photos. Every comment and uploaded photo is verified by Saimah before appearing live.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div id="approved-reviews-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+
+        <div class="lg:col-span-5 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border shadow-lg" style="background: var(--bg-card); border-color: var(--border-soft);">
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl mb-1">Leave a Review</h3>
+          <p class="text-xs mb-5" style="color: var(--text-muted);">Submitted comments &amp; photos enter Saimah’s private verification queue first.</p>
+
+          <form id="review-form" class="space-y-4">
+            <div>
+              <label for="rev-name" class="block text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Your Name</label>
+              <input id="rev-name" type="text" required maxlength="60" placeholder="e.g. Meera Nair" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="rev-service" class="block text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Look Taken</label>
+                <select id="rev-service" class="w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);">
+                  <option value="Bridal Makeup">Bridal Makeup</option>
+                  <option value="Engagement Glam">Engagement Glam</option>
+                  <option value="Party Makeup">Party Makeup</option>
+                  <option value="Hairstyle">Hairstyle</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Rating</label>
+                <div id="rev-stars" class="flex items-center gap-2 py-1.5">
+                  <button type="button" data-star="1" class="star-btn text-2xl sm:text-xl leading-none text-[#B87965]">★</button>
+                  <button type="button" data-star="2" class="star-btn text-2xl sm:text-xl leading-none text-[#B87965]">★</button>
+                  <button type="button" data-star="3" class="star-btn text-2xl sm:text-xl leading-none text-[#B87965]">★</button>
+                  <button type="button" data-star="4" class="star-btn text-2xl sm:text-xl leading-none text-[#B87965]">★</button>
+                  <button type="button" data-star="5" class="star-btn text-2xl sm:text-xl leading-none text-[#B87965]">★</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="rev-comment" class="block text-xs uppercase tracking-wider mb-1" style="color: var(--text-muted);">Your Feedback</label>
+              <textarea id="rev-comment" rows="3" required maxlength="360" placeholder="How did your makeup and hairstyle feel throughout the event?" class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);"></textarea>
+            </div>
+
+            <div>
+              <label for="rev-photo" class="block border border-dashed rounded-xl p-3.5 text-center cursor-pointer transition-colors hover:border-[var(--accent-gold)]" style="border-color: var(--border-soft); background: var(--bg-primary);">
+                <span class="inline-flex items-center gap-2 text-xs font-medium">
+                  <i data-lucide="camera" class="w-4 h-4" style="color: var(--accent-gold);"></i>
+                  <span id="rev-photo-label">Attach your look photo (optional · JPG/PNG/WebP)</span>
+                </span>
+                <input id="rev-photo" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+              </label>
+            </div>
+
+            <button type="submit" class="btn-magnetic w-full py-3 rounded-full text-xs font-medium uppercase tracking-widest" style="background: var(--text-primary); color: var(--bg-primary);">
+              Submit for Verification
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section id="book" class="py-12 sm:py-24 border-t" style="background: var(--bg-primary); border-color: var(--border-soft);">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl sm:rounded-3xl p-5 sm:p-10 border shadow-xl reveal-up" style="background: var(--bg-card); border-color: var(--border-soft);">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] uppercase tracking-widest mb-3 border" style="border-color: var(--border-soft); background: var(--bg-secondary); color: var(--accent-gold);">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>Exclusively Serving Bengaluru, Karnataka, India</span>
+          </div>
+          <h2 class="font-serif-editorial text-3xl sm:text-5xl font-normal">Reserve Your Session</h2>
+          <p class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);">
+            Each time window accommodates only <strong>one client</strong> on a strict first-confirmed basis. Once booked, that slot locks automatically.
+          </p>
+        </div>
+
+        <form id="booking-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bk-name" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Full Name *</label>
+            <input id="bk-name" type="text" required maxlength="80" placeholder="e.g. Ananya Rao" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);" />
+          </div>
+
+          <div>
+            <label for="bk-phone" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Phone Number (India) *</label>
+            <input id="bk-phone" type="tel" required pattern="^(\+91[\-\s]?)?[6-9]\d{9}$" placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);" />
+          </div>
+
+          <div>
+            <label for="bk-email" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Email Address (For Confirmation) *</label>
+            <input id="bk-email" type="email" required maxlength="120" placeholder="e.g. ananya@example.com" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);" />
+          </div>
+
+          <div>
+            <label for="bk-service" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Service *</label>
+            <select id="bk-service" class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);">
+              <option value="bridal">Bridal Couture Makeup &amp; Hair</option>
+              <option value="engagement">Engagement Soft Glam</option>
+              <option value="party">Party / Reception Glam</option>
+              <option value="hairstyle">Editorial Hairstyle Only</option>
+              <option value="trial">Bridal Trial Consultation</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="bk-date" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Event Date *</label>
+            <input id="bk-date" type="date" required class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);" />
+          </div>
+
+          <div>
+            <label for="bk-area" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Bengaluru Area (Karnataka Only) *</label>
+            <select id="bk-area" required class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);">
+              <option value="">Select Bengaluru Locality</option>
+              <option value="Indiranagar, Bengaluru, Karnataka, India">Indiranagar, Bengaluru</option>
+              <option value="Koramangala, Bengaluru, Karnataka, India">Koramangala, Bengaluru</option>
+              <option value="Whitefield, Bengaluru, Karnataka, India">Whitefield, Bengaluru</option>
+              <option value="Jayanagar, Bengaluru, Karnataka, India">Jayanagar, Bengaluru</option>
+              <option value="HSR Layout, Bengaluru, Karnataka, India">HSR Layout, Bengaluru</option>
+              <option value="JP Nagar, Bengaluru, Karnataka, India">JP Nagar, Bengaluru</option>
+              <option value="MG Road / Lavelle Road, Bengaluru, Karnataka, India">MG Road / Lavelle Road, Bengaluru</option>
+              <option value="Malleshwaram, Bengaluru, Karnataka, India">Malleshwaram, Bengaluru</option>
+              <option value="Hebbal / Yelahanka, Bengaluru, Karnataka, India">Hebbal / Yelahanka, Bengaluru</option>
+              <option value="Sarjapur Road, Bengaluru, Karnataka, India">Sarjapur Road, Bengaluru</option>
+              <option value="Electronic City, Bengaluru, Karnataka, India">Electronic City, Bengaluru</option>
+              <option value="Other Bengaluru Locality, Karnataka, India">Other Locality within Bengaluru, Karnataka</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 space-y-4">
+            <label class="block text-xs uppercase tracking-wider" style="color: var(--text-muted);">Select Your Time Slot (IST · First-Come Exclusive Lock) *</label>
+
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.18em] font-medium mb-2" style="color: var(--text-muted);">Morning Session · 10:00 AM – 3:00 PM</div>
+              <div id="morning-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.18em] font-medium mb-2" style="color: var(--text-muted);">Evening Session · 5:00 PM – 9:00 PM</div>
+              <div id="evening-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <input id="bk-slot" type="hidden" required />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="bk-notes" class="block text-xs uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Venue Address in Bengaluru &amp; Outfit Notes</label>
+            <textarea id="bk-notes" rows="2" maxlength="400" placeholder="Venue landmark in Bengaluru, outfit palette, or hair accessory preferences..." class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-[var(--accent-gold)]" style="background: var(--bg-primary); border-color: var(--border-soft);"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-col items-center gap-2 pt-2">
+            <button id="booking-submit-btn" type="submit" class="btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-full text-sm font-medium sm:min-w-[260px]" style="background: var(--text-primary); color: var(--bg-primary);">
+              <span id="booking-btn-text">Lock My Slot &amp; Request Email</span>
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </button>
+            <p class="text-[11px]" style="color: var(--text-muted);">Bookings outside Bengaluru, Karnataka are not accepted.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 border-t" style="border-color: var(--border-soft); background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg border grid place-items-center font-serif-editorial text-sm font-semibold" style="border-color: var(--accent-gold); color: var(--text-primary);">_sA</span>
+        <span class="font-serif-editorial text-xl italic" style="color: var(--text-primary);">saimahartistry</span>
+      </div>
+      <div class="text-center">Bengaluru, Karnataka · 10:00 AM–3:00 PM &amp; 5:00 PM–9:00 PM</div>
+      <div class="flex items-center gap-3">
+        <button id="replay-intro-btn" type="button" class="underline hover:opacity-80">Replay Intro</button>
+        <span>© 2026 saimahartistry · Artistry Beyond Trends.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative max-w-3xl w-full rounded-3xl overflow-hidden border shadow-2xl grid grid-cols-1 md:grid-cols-2" style="background: var(--bg-card); border-color: var(--border-soft);">
+      <button id="lightbox-close" type="button" aria-label="Close preview" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-72 md:h-[460px] bg-black/10">
+        <img id="lightbox-img" src="" alt="Portfolio Look Preview" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span id="lightbox-cat" class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-widest mb-3" style="background: var(--bg-secondary); color: var(--accent-gold);">Category</span>
+          <h3 id="lightbox-title" class="font-serif-editorial text-3xl mb-2">Look Title</h3>
+          <p id="lightbox-desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">Description</p>
+          <div id="lightbox-notes" class="text-xs space-y-2 p-3.5 rounded-2xl border" style="background: var(--bg-primary); border-color: var(--border-soft);"></div>
+        </div>
+        <button id="lightbox-book-btn" type="button" class="mt-6 w-full py-3 rounded-full text-xs font-medium uppercase tracking-widest" style="background: var(--text-primary); color: var(--bg-primary);">
+          Reserve This Look
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] translate-y-20 opacity-0 transition-all duration-300 px-4 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center gap-2 max-w-sm" style="background: var(--text-primary); color: var(--bg-primary); border-color: var(--border-soft);">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: var(--accent-gold);"></i>
+    <span id="toast-msg">Done</span>
+  </div>
+
+  <script src="/js/app.js?v=7" defer></script>
+  <script src="/js/glam-game.js?v=7" defer></script>
+</body>
+</html>

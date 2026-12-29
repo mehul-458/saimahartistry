@@ -1,0 +1,19 @@
+{
+  "name": "saimahartistry · Owner App",
+  "short_name": "saimahartistry",
+  "description": "Private Bengaluru bookings & review notifications for saimahartistry.",
+  "start_url": "/admin-app/",
+  "scope": "/admin-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141010",
+  "theme_color": "#141010",
+  "icons": [
+    {
+      "src": "/admin-app/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
